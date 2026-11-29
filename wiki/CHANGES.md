@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29
+
+- [2.4.1] Bug fix in templates & post item
+
 ## 2026-11-28
 
 - [2.4.0] Update on default layouts

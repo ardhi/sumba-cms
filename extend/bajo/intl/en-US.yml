@@ -7,6 +7,8 @@ sumbaCms: Content Management
 news: News
 backToPostList: Back to Post List
 morePosts: More Posts
+noRecentPosts: No recent posts, sorry!
+recentPosts: Recent Posts
 field:
   category: Category
   title: Title

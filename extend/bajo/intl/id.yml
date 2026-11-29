@@ -6,6 +6,8 @@ sumbaCms: Manajemen Konten
 news: Berita
 backToPostList: Kembali ke Daftar Artikel
 morePosts: Artikel Lainnya
+noRecentPosts: Tidak ada artikel terbaru, maaf!
+recentPosts: Artikel Terbaru
 field:
   title: Judul
   content: Konten

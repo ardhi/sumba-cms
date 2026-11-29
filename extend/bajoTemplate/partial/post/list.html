@@ -1,4 +1,4 @@
-<c:grid-row gutter="2">
+<c:grid-row>
   <c:grid-col col="9-lg 8-md">
   <% if (posts.data.length === 0) { %>
     <p>No posts available.</p>
@@ -6,7 +6,7 @@
     <% const row1 = posts.data.slice(0, 2) %>
     <% const row2 = posts.data.slice(2, 6) %>
     <% const row3 = posts.data.slice(6) %>
-    <c:grid-row gutter="2">
+    <c:grid-row>
     <% for (const post of row1) { %>
       <% const media = (post._attachment ?? [])[0] ?? {} %>
       <c:grid-col col="12-md 6-lg">
@@ -23,7 +23,7 @@
           </c:a>
           <% } %>
           <c:card-body padding="y-3">
-            <c:heading type="6" content="<%= post._fmt.updatedAt %>" margin="bottom-2" />
+            <c:heading type="6" content="<%= _format(post.updatedAt, 'datetime', { relative: true }) %>" margin="bottom-2" />
             <%= post.excerpt %>
           </c:card-body>
           <c:card-footer flex="justify-content:end">
@@ -33,7 +33,7 @@
       </c:grid-col>
     <% } %>
     </c:grid-row>
-    <c:grid-row gutter="2" margin="top-0">
+    <c:grid-row margin="top-0">
     <% for (const post of row2) { %>
       <% const media = (post._attachment ?? [])[0] ?? {} %>
       <c:grid-col col="6-md 3-lg">
@@ -41,13 +41,13 @@
           <% if (media.url) { %>
           <c:card-header padding="all-0" dim="height:100">
             <c:a href="<%= post.slug %>">
-              <c:media ratio="16x9" title-icon-end="arrowEnd" title-date="<%= post._fmt.updatedAt %>" title-align-items="center" title-type="6" title="<%= _excerpt(post.title, 5) %>" src="<%= media.url %>" responsive no-controls el-class="rounded-3" />
+              <c:media ratio="16x9" title-icon-end="arrowEnd" title-date="<%= _format(post.updatedAt, 'datetime', { relative: true }) %>" title-align-items="center" title-type="6" title="<%= _excerpt(post.title, 5) %>" src="<%= media.url %>" responsive no-controls el-class="rounded-3" />
             </c:a>
           </c:card-header>
           <% } else { %>
           <c:a href="<%= post.slug %>" flex="align-items:center" dim="height:100 width:100">
             <c:h6 padding="all-4" margin="bottom-0">
-              <c:div content="<%= post._fmt.updatedAt %>" style="font-size:smaller"/>
+              <c:div content="<%= _format(post.updatedAt, 'datetime', { relative: true }) %>" style="font-size:smaller"/>
               <c:div icon-end="arrowEnd" margin="top-2" content="<%= _excerpt(post.title, 5) %>" />
             </c:h6>
           </c:a>
@@ -64,7 +64,7 @@
           <% for (const post of row3) { %>
             <c:list-item margin="bottom-3">
               <c:a href="<%= post.slug %>">
-                <c:badge background="color:secondary" margin="end-2" content="<%= post._fmt.updatedAt %>" />
+                <c:badge background="color:info" margin="end-2" content="<%= post._fmt.updatedAt %>" />
                 <c:span font="weight:bold" content="<%= post.title %>" />
               </c:a>
               <c:div>
@@ -82,5 +82,14 @@
     </c:div>
   <% } %>
   </c:grid-col>
-  <!-- include sumbaCms.partial:/post/_cat-list.html -->
+  <c:grid-col col="3-lg 4-md">
+    <c:grid-row>
+      <c:grid-col col="12">
+        <!-- include sumbaCms.partial:/post/_query.html -->
+      </c:grid-col>
+      <c:grid-col col="12">
+        <!-- include sumbaCms.partial:/post/_cat-list.html -->
+      </c:grid-col>
+    </c:grid-row>
+  </c:grid-col>
 </c:grid-row>
