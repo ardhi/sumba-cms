@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-30
+
+- [2.4.2] Bug fix in post list & templates
+
 ## 2026-11-29
 
 - [2.4.1] Bug fix in templates & post item

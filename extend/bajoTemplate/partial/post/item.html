@@ -3,7 +3,7 @@
 </c:div>
 <c:grid-row>
   <c:grid-col col="8-md 9-lg">
-    <% const media = (post.data._attachment ?? [])[0] ?? {} %>
+    <% const media = (post.data._attachments ?? [])[0] ?? {} %>
     <c:card dim="height:100">
       <% if (media.url) { %>
       <c:card-header padding="all-0">

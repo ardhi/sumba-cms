@@ -74,9 +74,9 @@ async function factory (pkgName) {
           d.excerpt = createExcerpt({ content: d.content, maxWords: 20 })
         }
         const params = pick(d, ['id', 'slug'])
-        params.date = d.createdAt.getDate()
-        params.month = d.createdAt.getMonth() + 1
-        params.year = d.createdAt.getFullYear()
+        params.date = d.updatedAt.getDate()
+        params.month = d.updatedAt.getMonth() + 1
+        params.year = d.updatedAt.getFullYear()
         const { prefix, route } = this.config.post
         d.slug = routePath(`sumbaCms:/${prefix}/${route}`, { params })
         d.content = formatContent(d.content, { smallHeading: true })
