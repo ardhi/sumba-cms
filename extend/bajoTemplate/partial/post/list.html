@@ -13,7 +13,7 @@
         <c:card dim="height:100">
           <% if (media.url) { %>
           <c:card-header padding="all-0">
-            <c:a href="<%= post.slug %>">
+            <c:a href="<%= post.slug %>" no-icon-link>
               <c:media ratio="16x9" title="<%= post.title %>" src="<%= media.url %>" responsive no-controls el-class="rounded-top-3" />
             </c:a>
           </c:card-header>
@@ -40,7 +40,7 @@
         <c:card dim="height:100">
           <% if (media.url) { %>
           <c:card-header padding="all-0" dim="height:100">
-            <c:a href="<%= post.slug %>">
+            <c:a href="<%= post.slug %>" no-icon-link>
               <c:media ratio="16x9" title-icon-end="arrowEnd" title-date="<%= _format(post.updatedAt, 'datetime', { relative: true }) %>" title-align-items="center" title-type="6" title="<%= _excerpt(post.title, 5) %>" src="<%= media.url %>" responsive no-controls el-class="rounded-3" />
             </c:a>
           </c:card-header>

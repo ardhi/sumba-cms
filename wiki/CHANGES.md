@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-02
+
+- [2.4.3] Bug fix in `list.html` & `item.html` partial
+
 ## 2026-11-30
 
 - [2.4.2] Bug fix in post list & templates
